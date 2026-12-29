@@ -35,9 +35,16 @@ class ParkLookupTests(unittest.TestCase):
                     nps_client.fetch_park("yell")
 
     def test_invalid_json_has_a_clear_error(self, get):
-        get.return_value.json.side_effect = requests.exceptions.JSONDecodeError("bad", "", 0)
-        with self.assertRaisesRegex(RuntimeError, "invalid JSON"):
+        error = ValueError("invalid document")
+        get.return_value.json.side_effect = error
+        with self.assertRaisesRegex(RuntimeError, "invalid JSON") as caught:
             nps_client.fetch_park("yell")
+        self.assertIs(caught.exception.__cause__, error)
+
+    def test_only_the_requested_first_park_is_consumed(self, get):
+        park = {"parkCode": "yell"}
+        get.return_value.json.return_value = {"data": [park, None]}
+        self.assertEqual(nps_client.fetch_park("yell"), park)
 
     def test_http_error_precedes_payload_parsing(self, get):
         get.return_value.raise_for_status.side_effect = requests.HTTPError("429")
