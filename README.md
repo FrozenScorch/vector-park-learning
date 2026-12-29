@@ -89,28 +89,28 @@ source .venv/bin/activate
 Windows PowerShell:
 
 ```powershell
-py -3.11 -m venv .venv
-.venv\Scripts\Activate.ps1
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
 ### 3. Install dependencies
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-### 4. Create `.env`
+### 4. Create `.env` if it does not exist
 
 Mac/Linux:
 
 ```bash
-cp .env.example .env
+test -e .env || cp .env.example .env
 ```
 
 Windows PowerShell:
 
 ```powershell
-copy .env.example .env
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
 Edit `.env` and add:

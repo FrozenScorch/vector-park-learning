@@ -12,14 +12,7 @@ Prompt cards live in [../docs/ai_coding_assistant_playbook.md](../docs/ai_coding
 
 ## Setup
 
-```bash
-python -m venv .venv
-source .venv/bin/activate      # Mac/Linux
-.venv\Scripts\activate         # Windows PowerShell
-pip install -r requirements.txt
-cp .env.example .env           # Mac/Linux
-copy .env.example .env         # Windows PowerShell
-```
+From the repository root, follow the [setup commands for your platform](../START_HERE.md#fast-path). They preserve an existing `.env` file.
 
 Edit `.env` and add:
 
