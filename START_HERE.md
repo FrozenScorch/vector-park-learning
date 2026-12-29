@@ -7,32 +7,40 @@ You will build a National Parks Field Guide assistant in small steps. The first 
 - Level 0: call the National Park Service API and display real park data
 - Level 1: send park text to an LLM for summary, rewrite, classification, and extraction
 
-## Important: API Keys
-
-Do not paste real API keys into chat or commit them to git.
-
-Create a local `.env` file from `.env.example` and put keys there:
-
-```bash
-cp .env.example .env
-```
-
-Windows PowerShell:
-
-```powershell
-copy .env.example .env
-```
-
-If a real API key was pasted into a chat or shared document, rotate it before using the curriculum with others.
-
 ## Fast Path
 
+Use Python 3.11 or newer. Levels 0 and 1 run without Docker. See the [weekly sequence](genai_curriculum.md#weekly-sequence) for the full eight-week plan.
+
+If you already have a checkout, open a terminal in its root. Otherwise, run these commands first.
+
 ```bash
-python -m venv .venv
-source .venv/bin/activate      # Mac/Linux
-.venv\Scripts\Activate.ps1     # Windows PowerShell
-pip install -r requirements.txt
+git clone https://github.com/FrozenScorch/vector-park-learning.git
+cd vector-park-learning
 ```
+
+Choose the commands for your platform. Both versions keep any existing `.env` file.
+
+### macOS or Linux
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+test -e .env || cp .env.example .env
+```
+
+### Windows PowerShell
+
+```powershell
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+### Configure API keys
+
+Keep real keys out of chat and version control. Rotate any key already shared in a chat or document.
 
 Edit `.env` with:
 
