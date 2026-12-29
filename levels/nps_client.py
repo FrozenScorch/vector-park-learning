@@ -27,7 +27,15 @@ def fetch_park(park_code: str) -> dict[str, Any]:
     )
     response.raise_for_status()
 
-    parks = response.json().get("data", [])
+    try:
+        payload = response.json()
+    except ValueError as exc:
+        raise RuntimeError("The NPS API returned invalid JSON. Try again later.") from exc
+
+    parks = payload.get("data") if isinstance(payload, dict) else None
+    # The lookup requests one park and only consumes the first record.
+    if not isinstance(parks, list) or (parks and not isinstance(parks[0], dict)):
+        raise RuntimeError("Unexpected NPS response. Expected a list of park records.")
     if not parks:
         raise RuntimeError(f"No park found for park code '{park_code}'. Try yell, acad, or grca.")
 
